@@ -102,10 +102,10 @@ function Overview() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Project</TableHead>
-                  <TableHead className="hidden md:table-cell">Type</TableHead>
-                  <TableHead className="w-40">Progress</TableHead>
-                  <TableHead className="hidden lg:table-cell">Current stage</TableHead>
-                  <TableHead className="hidden lg:table-cell">Updated</TableHead>
+                  <TableHead className="hidden 2xl:table-cell">Type</TableHead>
+                  <TableHead className="w-36">Progress</TableHead>
+                  <TableHead className="hidden md:table-cell">Current stage</TableHead>
+                  <TableHead className="hidden 2xl:table-cell">Updated</TableHead>
                   <TableHead>Status</TableHead>
                 </TableRow>
               </TableHeader>
@@ -121,15 +121,15 @@ function Overview() {
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell className="hidden text-muted-foreground md:table-cell">{p.project_type}</TableCell>
+                    <TableCell className="hidden text-muted-foreground 2xl:table-cell">{p.project_type}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <ProgressBar value={p.progress} />
                         <span className="w-9 text-end text-xs text-muted-foreground tabular-nums">{p.progress}%</span>
                       </div>
                     </TableCell>
-                    <TableCell className="hidden text-muted-foreground lg:table-cell">{stageLabel(p.current_stage)}</TableCell>
-                    <TableCell className="hidden text-muted-foreground lg:table-cell">{timeAgo(p.updated_at)}</TableCell>
+                    <TableCell className="hidden text-muted-foreground md:table-cell">{stageLabel(p.current_stage)}</TableCell>
+                    <TableCell className="hidden whitespace-nowrap text-muted-foreground 2xl:table-cell">{timeAgo(p.updated_at)}</TableCell>
                     <TableCell><StatusBadge status={p.status} /></TableCell>
                   </TableRow>
                 ))}

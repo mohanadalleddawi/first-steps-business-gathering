@@ -198,7 +198,7 @@ function AuthPage() {
           )}
         </div>
       </div>
-      <div className="relative hidden lg:block">
+      <div className="sticky top-0 hidden h-screen overflow-hidden lg:block">
         <img src={cover.url} alt="A dim apartment overlooking a rainy neon city" className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-r from-background via-background/30 to-transparent" />
         <div className="absolute inset-x-10 bottom-10">

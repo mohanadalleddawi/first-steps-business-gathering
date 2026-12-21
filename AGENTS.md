@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Every signed-in page lives under `src/routes/_authenticated/` and renders client-side (`ssr: false`); why: the session is in the browser.
+- Data access goes through `src/lib/data.ts` (`useRows`, `useSave`, `useRemove`) with RLS as the user; why: one place for demo filtering, toasts and cache invalidation.
+- Every user table has `user_id` and `is_demo`; demo rows are read-only via RLS and hidden when the user turns demo content off; why: sample data must stay separate from real data.
+- Provider API keys are written only through the `save_provider_key` database function into `provider_secrets`, which no client can read; why: keys must never reach the browser again.
+- Uploaded files go to the private `media` bucket under `<user id>/…` and are shown via signed URLs (`src/lib/media.tsx`); demo images are CDN asset URLs.
+- Create/edit forms use `FormDialog` with a field list (`src/components/studio/form-dialog.tsx`); why: shared validation and cleaning.
+- Derived business rules (pipeline progress, provider status) live in `src/lib/pipeline.ts` and are tested in `src/test/studio-rules.test.ts`.
+- The app is dark-only; colors are tokens in `src/styles.css`.
