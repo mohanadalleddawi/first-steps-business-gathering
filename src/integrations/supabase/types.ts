@@ -286,50 +286,89 @@ export type Database = {
       }
       generation_jobs: {
         Row: {
+          attempts: number
           code: string
+          completed_at: string | null
           created_at: string
+          error: string | null
+          error_code: string | null
+          estimated_cost: number | null
           eta_minutes: number | null
           id: string
+          input_tokens: number | null
           is_demo: boolean
           kind: string
+          language: string | null
+          model: string | null
+          output_tokens: number | null
+          params: NonNullable<Json>
           progress: number
           project_id: string | null
           provider: string
+          result: Json | null
+          saved_at: string | null
           scene_id: string | null
           shot_id: string | null
+          started_at: string | null
           status: string
           updated_at: string
           user_id: string | null
         }
         ComputedFields: never
         Insert: {
+          attempts?: number
           code?: string
+          completed_at?: string | null
           created_at?: string
+          error?: string | null
+          error_code?: string | null
+          estimated_cost?: number | null
           eta_minutes?: number | null
           id?: string
+          input_tokens?: number | null
           is_demo?: boolean
           kind?: string
+          language?: string | null
+          model?: string | null
+          output_tokens?: number | null
+          params?: NonNullable<Json>
           progress?: number
           project_id?: string | null
           provider?: string
+          result?: Json | null
+          saved_at?: string | null
           scene_id?: string | null
           shot_id?: string | null
+          started_at?: string | null
           status?: string
           updated_at?: string
           user_id?: string | null
         }
         Update: {
+          attempts?: number
           code?: string
+          completed_at?: string | null
           created_at?: string
+          error?: string | null
+          error_code?: string | null
+          estimated_cost?: number | null
           eta_minutes?: number | null
           id?: string
+          input_tokens?: number | null
           is_demo?: boolean
           kind?: string
+          language?: string | null
+          model?: string | null
+          output_tokens?: number | null
+          params?: NonNullable<Json>
           progress?: number
           project_id?: string | null
           provider?: string
+          result?: Json | null
+          saved_at?: string | null
           scene_id?: string | null
           shot_id?: string | null
+          started_at?: string | null
           status?: string
           updated_at?: string
           user_id?: string | null
@@ -668,6 +707,7 @@ export type Database = {
           provider_key: string
           updated_at: string
           user_id: string
+          verified_at: string | null
         }
         ComputedFields: never
         Insert: {
@@ -681,6 +721,7 @@ export type Database = {
           provider_key: string
           updated_at?: string
           user_id?: string
+          verified_at?: string | null
         }
         Update: {
           created_at?: string
@@ -693,6 +734,7 @@ export type Database = {
           provider_key?: string
           updated_at?: string
           user_id?: string
+          verified_at?: string | null
         }
         Relationships: []
       }
